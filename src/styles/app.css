@@ -186,7 +186,7 @@ p { margin: 0; }
 .kp-grup.is-kalinlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-1); width: 100%; }
 .kp-grup.is-kalinlar .kp-kalin { width: 100%; height: var(--sp-6); display: flex; align-items: center; justify-content: center; padding: 0; }
 .kp-grup.is-kalinlar .kp-kalin > span { justify-content: center; }
-.kp-grup.is-kalinlar .kp-kalin i { flex: none; border-radius: 50%; }
+.kp-grup.is-kalinlar .kp-kalin-nokta { flex: none; display: block; }
 .kp-arac .kp-kalin > span { display: flex; align-items: center; width: 100%; }
 .kp-arac .kp-kalin i { display: block; width: 100%; background: currentColor; border-radius: var(--r-xs); }
 .kp-arac .kp-kalin.is-aktif { color: var(--text); border-color: var(--uygulama-renk); }

@@ -44,7 +44,7 @@ const ARACLAR: Array<{ id: Arac; simge: LucideIcon; ad: string }> = [
 // Araca özel imleçler: kalem ve vurgu kalemi simgeleri (ucu sol altta), açık dolgulu koyu çerçeve ile her zeminde okunur.
 const imlecSvg = (yollar: string[], sicak: [number, number]): string => {
   const g = yollar.map((d) => `<path d="${d}"/>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#000" stroke-width="4">${g}</g><g stroke="#fff" stroke-width="2">${g}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="black" stroke-width="4">${g}</g><g stroke="white" stroke-width="2">${g}</g></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${sicak[0]} ${sicak[1]}, crosshair`;
 };
 const SILGI_IMLEC = imlecSvg(["m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21", "M22 21H7", "m5 11 9 9"], [4, 20]);
@@ -579,7 +579,7 @@ export const Kaplama: React.FC<Props> = ({ settings, cekim: ilkCekim, ekran: ilk
               {KALINLIKLAR.map((k) => (
                 <KitDugme key={k} title={`${k}`} aria-label={`${k}`} aria-pressed={k === kalin}
                   className={`kp-kalin${k === kalin ? " is-aktif" : ""}`} onClick={() => setKalin(k)}>
-                  <i style={{ width: Math.min(k, 16), height: Math.min(k, 16) }} />
+                  <svg className="kp-kalin-nokta" width={Math.min(k, 16)} height={Math.min(k, 16)} viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1" fill="currentColor" /></svg>
                 </KitDugme>
               ))}
             </div>
